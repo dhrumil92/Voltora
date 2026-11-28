@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const Station = require('../models/Station');
 
 // GET /api/stations?search=&city=&chargerType=&sort=&page=&limit=
@@ -59,4 +60,33 @@ const getStations = async (req, res, next) => {
   }
 };
 
-module.exports = { getStations };
+// GET /api/stations/:id
+const getStationById = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid station ID'
+      });
+    }
+
+    const station = await Station.findById(id);
+    if (!station) {
+      return res.status(404).json({
+        success: false,
+        message: 'Station not found'
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      data: station
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports = { getStations, getStationById };

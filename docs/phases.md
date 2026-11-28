@@ -73,15 +73,15 @@ Harsh needs Dhrumil's Phase 1 login code for this phase.
 ## Phase 3: Station details and admin bookings
 
 **Dhrumil**
-- [ ] Backend: get station by id
-- [ ] Postman: valid id, invalid id, id not found
-- [ ] Frontend: StationDetailsPage with `StationMap`
-- [ ] Frontend: add Harsh's `BookingForm` to the details page (login message if logged out)
+- [x] Backend: get station by id
+- [x] Postman: valid id, invalid id, id not found
+- [x] Frontend: StationDetailsPage with `StationMap`
+- [x] Frontend: add Harsh's `BookingForm` to the details page (login message if logged out)
 
 **Harsh**
-- [ ] Backend: get all bookings, change status, delete booking
-- [ ] Postman: filter by status, wrong status value, normal user denied, id not found
-- [ ] Frontend: AdminBookingsPage with status filter, status change and delete
+- [x] Backend: get all bookings, change status, delete booking
+- [x] Postman: filter by status, wrong status value, normal user denied, id not found
+- [x] Frontend: AdminBookingsPage with status filter, status change and delete
 
 **Done when:** every endpoint and page in architecture.md works.
 
