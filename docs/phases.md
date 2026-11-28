@@ -88,18 +88,18 @@ Harsh needs Dhrumil's Phase 1 login code for this phase.
 ## Phase 4: Integration and polish
 
 **Dhrumil**
-- [ ] Check responsive layout and semantic HTML on own pages
-- [ ] Handle expired token (ask the user to log in again)
+- [x] Check responsive layout and semantic HTML on own pages
+- [x] Handle expired token (ask the user to log in again)
 - [ ] Re-run own Postman tests and export them
 
 **Harsh**
-- [ ] Check responsive layout and semantic HTML on own pages
-- [ ] Confirm message before cancel and delete
+- [x] Check responsive layout and semantic HTML on own pages
+- [x] Confirm message before cancel and delete
 - [ ] Re-run own Postman tests and export them
 
 **Together**
 - [ ] Test the full flow: register -> search -> details -> book -> history -> cancel -> admin
-- [ ] Remove unused code and console logs
+- [x] Remove unused code and console logs
 
 **Done when:** the full flow works on desktop and mobile widths.
 

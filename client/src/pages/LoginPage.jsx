@@ -11,7 +11,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const { login } = useContext(AuthContext);
+  const { login, sessionMessage } = useContext(AuthContext);
   const emailRef = useRef(null);
   const navigate = useNavigate();
 
@@ -55,7 +55,7 @@ export default function LoginPage() {
         Sign in to manage your EV charging bookings.
       </p>
 
-      <ErrorMessage message={error} />
+      <ErrorMessage message={error || sessionMessage} />
 
       {loading && <Loading message="Signing in..." />}
 

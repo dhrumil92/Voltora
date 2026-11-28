@@ -3,14 +3,14 @@ import { Link } from 'react-router-dom';
 import { AuthContext } from '../../context/AuthContext';
 
 export default function ProtectedRoute({ children, adminOnly = false }) {
-  const { user, token } = useContext(AuthContext);
+  const { user, token, sessionMessage } = useContext(AuthContext);
 
   if (!token || !user) {
     return (
       <section className="mx-auto max-w-md rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm">
         <h1 className="mb-2 text-lg font-semibold text-gray-900">Login Required</h1>
         <p className="mb-4 text-sm text-gray-600">
-          Please log in to view this page.
+          {sessionMessage || 'Please log in to view this page.'}
         </p>
         <Link
           to="/login"
