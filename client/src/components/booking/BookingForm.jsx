@@ -21,7 +21,7 @@ const TIME_SLOTS = [
 ];
 
 export default function BookingForm({ stationId }) {
-  const { user, token } = useContext(AuthContext);
+  const { user, token, handleAuthFailure } = useContext(AuthContext);
   const today = new Date().toISOString().split('T')[0];
 
   const [date, setDate] = useState(today);
@@ -64,6 +64,11 @@ export default function BookingForm({ stationId }) {
       });
 
       const data = await response.json();
+
+      if (handleAuthFailure(response, data)) {
+        setLoading(false);
+        return;
+      }
 
       if (!response.ok) {
         setError(data.message || 'Could not complete booking');

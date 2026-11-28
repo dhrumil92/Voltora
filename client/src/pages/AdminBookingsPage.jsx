@@ -5,7 +5,7 @@ import ErrorMessage from '../components/common/ErrorMessage';
 import Loading from '../components/common/Loading';
 
 export default function AdminBookingsPage() {
-  const { token } = useContext(AuthContext);
+  const { token, handleAuthFailure } = useContext(AuthContext);
   const [bookings, setBookings] = useState([]);
   const [statusFilter, setStatusFilter] = useState('');
   const [loading, setLoading] = useState(true);
@@ -26,6 +26,11 @@ export default function AdminBookingsPage() {
       });
 
       const data = await response.json();
+
+      if (handleAuthFailure(response, data)) {
+        setLoading(false);
+        return;
+      }
 
       if (!response.ok) {
         setError(data.message || 'Failed to load bookings');
@@ -48,6 +53,10 @@ export default function AdminBookingsPage() {
   }, [token, statusFilter]);
 
   const handleStatusChange = async (id, status) => {
+    if (status === 'cancelled' && !window.confirm('Are you sure you want to cancel this booking?')) {
+      return;
+    }
+
     setError('');
     setSuccess('');
 
@@ -63,6 +72,10 @@ export default function AdminBookingsPage() {
 
       const data = await response.json();
 
+      if (handleAuthFailure(response, data)) {
+        return;
+      }
+
       if (!response.ok) {
         setError(data.message || 'Failed to update status');
         return;
@@ -76,6 +89,10 @@ export default function AdminBookingsPage() {
   };
 
   const handleDelete = async (id) => {
+    if (!window.confirm('Are you sure you want to delete this booking?')) {
+      return;
+    }
+
     setError('');
     setSuccess('');
 
@@ -88,6 +105,10 @@ export default function AdminBookingsPage() {
       });
 
       const data = await response.json();
+
+      if (handleAuthFailure(response, data)) {
+        return;
+      }
 
       if (!response.ok) {
         setError(data.message || 'Failed to delete booking');

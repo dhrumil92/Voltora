@@ -6,7 +6,7 @@ import ErrorMessage from '../components/common/ErrorMessage';
 import Loading from '../components/common/Loading';
 
 export default function AdminStationsPage() {
-  const { token } = useContext(AuthContext);
+  const { token, handleAuthFailure } = useContext(AuthContext);
   const [stations, setStations] = useState([]);
   const [editingStation, setEditingStation] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -20,6 +20,11 @@ export default function AdminStationsPage() {
     try {
       const response = await fetch(`${API_URL}/api/stations`);
       const data = await response.json();
+
+      if (handleAuthFailure(response, data)) {
+        setLoading(false);
+        return;
+      }
 
       if (!response.ok) {
         setError(data.message || 'Failed to load stations');
@@ -62,6 +67,11 @@ export default function AdminStationsPage() {
 
       const data = await response.json();
 
+      if (handleAuthFailure(response, data)) {
+        setSaving(false);
+        return false;
+      }
+
       if (!response.ok) {
         setError(data.message || 'Could not save station');
         setSaving(false);
@@ -81,6 +91,10 @@ export default function AdminStationsPage() {
   };
 
   const handleDelete = async (id) => {
+    if (!window.confirm('Are you sure you want to delete this station?')) {
+      return;
+    }
+
     setError('');
     setSuccess('');
 
@@ -93,6 +107,10 @@ export default function AdminStationsPage() {
       });
 
       const data = await response.json();
+
+      if (handleAuthFailure(response, data)) {
+        return;
+      }
 
       if (!response.ok) {
         setError(data.message || 'Failed to delete station');

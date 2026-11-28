@@ -7,7 +7,7 @@ import ErrorMessage from '../components/common/ErrorMessage';
 import Loading from '../components/common/Loading';
 
 export default function MyBookingsPage() {
-  const { token } = useContext(AuthContext);
+  const { token, handleAuthFailure } = useContext(AuthContext);
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [cancelling, setCancelling] = useState(false);
@@ -26,6 +26,11 @@ export default function MyBookingsPage() {
       });
 
       const data = await response.json();
+
+      if (handleAuthFailure(response, data)) {
+        setLoading(false);
+        return;
+      }
 
       if (!response.ok) {
         setError(data.message || 'Failed to load bookings');
@@ -48,6 +53,10 @@ export default function MyBookingsPage() {
   }, [token]);
 
   const handleCancel = async (id) => {
+    if (!window.confirm('Are you sure you want to cancel this booking?')) {
+      return;
+    }
+
     setError('');
     setSuccess('');
     setCancelling(true);
@@ -61,6 +70,11 @@ export default function MyBookingsPage() {
       });
 
       const data = await response.json();
+
+      if (handleAuthFailure(response, data)) {
+        setCancelling(false);
+        return;
+      }
 
       if (!response.ok) {
         setError(data.message || 'Could not cancel booking');
