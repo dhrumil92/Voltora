@@ -98,7 +98,7 @@ Harsh needs Dhrumil's Phase 1 login code for this phase.
 - [ ] Re-run own Postman tests and export them
 
 **Together**
-- [ ] Test the full flow: register -> search -> details -> book -> history -> cancel -> admin
+- [x] Test the full flow: register -> search -> details -> book -> history -> cancel -> admin
 - [x] Remove unused code and console logs
 
 **Done when:** the full flow works on desktop and mobile widths.
@@ -106,15 +106,15 @@ Harsh needs Dhrumil's Phase 1 login code for this phase.
 ## Phase 5: README, report and deployment
 
 **Dhrumil**
-- [ ] README: description, features, install and run steps, environment variables
-- [ ] Backend: serve React build with `express.static()` and deploy
-- [ ] Report: authentication and station discovery with screenshots
+- [x] README: description, features, install and run steps, environment variables
+- [~] Backend: serve React build with `express.static()` and deploy (Express serving ready; deploy on Render next)
+- [~] Report: authentication and station discovery with screenshots (template in `docs/report.md`; add UI screenshots)
 - [ ] Postman: check own endpoints on the deployed URL
 
 **Harsh**
-- [ ] README: project structure and API endpoint list
+- [x] README: project structure and API endpoint list
 - [ ] Add demo data and an admin account on the deployed database
-- [ ] Report: booking and admin with screenshots
+- [~] Report: booking and admin with screenshots (template in `docs/report.md`; add UI screenshots)
 - [ ] Postman: check own endpoints on the deployed URL
 
 **Together**
