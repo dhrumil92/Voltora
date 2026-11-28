@@ -55,18 +55,18 @@ Test each API in Postman (success and failure) before building its page.
 Harsh needs Dhrumil's Phase 1 login code for this phase.
 
 **Dhrumil**
-- [ ] Backend: get all stations with search, filter, sort and pagination
-- [ ] Postman: each query parameter, combined filters, no results
-- [ ] Frontend: StationsPage with `StationCard` and `StationFilter`
-- [ ] Frontend: loading, error and "no stations" states, page buttons
+- [x] Backend: get all stations with search, filter, sort and pagination
+- [x] Postman: each query parameter, combined filters, no results
+- [x] Frontend: StationsPage with `StationCard` and `StationFilter`
+- [x] Frontend: loading, error and "no stations" states, page buttons
 
 **Harsh**
-- [ ] Backend: `requireAdmin` middleware, protect station add / update / delete
-- [ ] Backend: create booking (with slot check), my bookings, cancel booking
-- [ ] Postman: booking success; no token, normal user on admin route, slot full,
+- [x] Backend: `requireAdmin` middleware, protect station add / update / delete
+- [x] Backend: create booking (with slot check), my bookings, cancel booking
+- [x] Postman: booking success; no token, normal user on admin route, slot full,
       cancelling another user's booking
-- [ ] Frontend: `BookingForm`, MyBookingsPage with `BookingCard` and cancel button
-- [ ] Frontend: send token from AdminStationsPage, protect the route
+- [x] Frontend: `BookingForm`, MyBookingsPage with `BookingCard` and cancel button
+- [x] Frontend: send token from AdminStationsPage, protect the route
 
 **Done when:** stations can be searched; a logged-in user can book and cancel.
 

@@ -49,15 +49,15 @@ export default function Navbar() {
             </Link>
           )}
 
-          {/* Phase 1 keeps Admin Stations accessible for testing; role check added in Phase 2 */}
-          <Link to="/admin/stations" className="hover:text-emerald-600">
-            Admin Stations
-          </Link>
-
           {user && user.role === 'admin' && (
-            <Link to="/admin/bookings" className="hover:text-emerald-600">
-              Admin Bookings
-            </Link>
+            <>
+              <Link to="/admin/stations" className="hover:text-emerald-600">
+                Admin Stations
+              </Link>
+              <Link to="/admin/bookings" className="hover:text-emerald-600">
+                Admin Bookings
+              </Link>
+            </>
           )}
 
           {user ? (
@@ -109,22 +109,23 @@ export default function Navbar() {
             </Link>
           )}
 
-          <Link
-            to="/admin/stations"
-            onClick={closeMenu}
-            className="rounded-md px-2 py-2 hover:bg-gray-100"
-          >
-            Admin Stations
-          </Link>
-
           {user && user.role === 'admin' && (
-            <Link
-              to="/admin/bookings"
-              onClick={closeMenu}
-              className="rounded-md px-2 py-2 hover:bg-gray-100"
-            >
-              Admin Bookings
-            </Link>
+            <>
+              <Link
+                to="/admin/stations"
+                onClick={closeMenu}
+                className="rounded-md px-2 py-2 hover:bg-gray-100"
+              >
+                Admin Stations
+              </Link>
+              <Link
+                to="/admin/bookings"
+                onClick={closeMenu}
+                className="rounded-md px-2 py-2 hover:bg-gray-100"
+              >
+                Admin Bookings
+              </Link>
+            </>
           )}
 
           <div className="mt-1 border-t border-gray-200 pt-2">
