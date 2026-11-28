@@ -1,14 +1,15 @@
 const express = require('express');
 const router = express.Router();
+const authenticateToken = require('../middleware/authMiddleware');
+const requireAdmin = require('../middleware/adminMiddleware');
 const {
   createStation,
   updateStation,
   deleteStation
 } = require('../controllers/adminStationController');
 
-// Protected with requireAdmin in Phase 2
-router.post('/', createStation);
-router.put('/:id', updateStation);
-router.delete('/:id', deleteStation);
+router.post('/', authenticateToken, requireAdmin, createStation);
+router.put('/:id', authenticateToken, requireAdmin, updateStation);
+router.delete('/:id', authenticateToken, requireAdmin, deleteStation);
 
 module.exports = router;

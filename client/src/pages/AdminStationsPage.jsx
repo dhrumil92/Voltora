@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { API_URL } from '../api';
+import { AuthContext } from '../context/AuthContext';
 import StationForm from '../components/admin/StationForm';
 import ErrorMessage from '../components/common/ErrorMessage';
 import Loading from '../components/common/Loading';
 
 export default function AdminStationsPage() {
+  const { token } = useContext(AuthContext);
   const [stations, setStations] = useState([]);
   const [editingStation, setEditingStation] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -51,7 +53,10 @@ export default function AdminStationsPage() {
     try {
       const response = await fetch(url, {
         method,
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
         body: JSON.stringify(stationPayload)
       });
 
@@ -81,7 +86,10 @@ export default function AdminStationsPage() {
 
     try {
       const response = await fetch(`${API_URL}/api/stations/${id}`, {
-        method: 'DELETE'
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
       });
 
       const data = await response.json();

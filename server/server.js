@@ -6,6 +6,7 @@ const connectDB = require('./models/db');
 const authRoutes = require('./routes/authRoutes');
 const stationRoutes = require('./routes/stationRoutes');
 const adminStationRoutes = require('./routes/adminStationRoutes');
+const bookingRoutes = require('./routes/bookingRoutes');
 const errorHandler = require('./middleware/errorHandler');
 
 dotenv.config();
@@ -33,6 +34,7 @@ app.get('/', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/stations', stationRoutes);
 app.use('/api/stations', adminStationRoutes);
+app.use('/api/bookings', bookingRoutes);
 
 // General error handler
 app.use(errorHandler);
