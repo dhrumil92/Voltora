@@ -36,17 +36,17 @@ Test each API in Postman (success and failure) before building its page.
 ## Phase 1: Login and station management
 
 **Dhrumil**
-- [ ] Backend: `User` model, register, login, profile APIs
-- [ ] Backend: `authenticateToken` middleware
-- [ ] Postman: register, login, profile; duplicate email, wrong password, missing and bad token
-- [ ] Frontend: `api.js`, `AuthContext`, Register and Login pages
-- [ ] Frontend: Navbar (with logout), Footer, `ProtectedRoute`
+- [x] Backend: `User` model, register, login, profile APIs
+- [x] Backend: `authenticateToken` middleware
+- [x] Postman: register, login, profile; duplicate email, wrong password, missing and bad token
+- [x] Frontend: `api.js`, `AuthContext`, Register and Login pages
+- [x] Frontend: Navbar (with logout), Footer, `ProtectedRoute`
 
 **Harsh**
-- [ ] Backend: add, update (PUT) and delete station APIs
-- [ ] Postman: add, update, delete; missing fields, invalid id, id not found
-- [ ] Frontend: AdminStationsPage with station table and `StationForm`
-- [ ] Frontend: loading, success and error messages on admin page
+- [x] Backend: add, update (PUT) and delete station APIs
+- [x] Postman: add, update, delete; missing fields, invalid id, id not found
+- [x] Frontend: AdminStationsPage with station table and `StationForm`
+- [x] Frontend: loading, success and error messages on admin page
 
 **Done when:** a user can register and log in; stations can be managed (not yet protected).
 

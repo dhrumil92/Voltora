@@ -3,6 +3,9 @@ const dotenv = require('dotenv');
 const cors = require('cors');
 const morgan = require('morgan');
 const connectDB = require('./models/db');
+const authRoutes = require('./routes/authRoutes');
+const stationRoutes = require('./routes/stationRoutes');
+const adminStationRoutes = require('./routes/adminStationRoutes');
 const errorHandler = require('./middleware/errorHandler');
 
 dotenv.config();
@@ -25,6 +28,11 @@ app.get('/', (req, res) => {
     message: 'Voltora API is running'
   });
 });
+
+// API routes
+app.use('/api/auth', authRoutes);
+app.use('/api/stations', stationRoutes);
+app.use('/api/stations', adminStationRoutes);
 
 // General error handler
 app.use(errorHandler);
