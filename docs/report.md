@@ -6,7 +6,7 @@
 - Harsh Rathod (202512086)
 
 **GitHub Repository:** https://github.com/dhrumil92/Voltora  
-**Deployed URL:** `<ADD_DEPLOYED_URL_HERE>`
+**Deployed URL:** https://voltora-ji8m.onrender.com
 
 ---
 
@@ -30,15 +30,15 @@ Voltora is a mobile-first responsive EV Charging Station Finder and Slot Booking
 
 ---
 
-## 3. UI Screenshots (Add Before Submission)
+## 3. UI Screenshots
 
-> Take screenshots of the running app on desktop and mobile widths and save them under `docs/screenshots/ui/`, then replace the placeholders below.
+Screenshots captured from the deployed app ([https://voltora-ji8m.onrender.com](https://voltora-ji8m.onrender.com)) on desktop, tablet, and mobile viewports are saved under `docs/screenshots/ui/`:
 
-1. **Stations Listing & Filters (Mobile & Desktop):** `docs/screenshots/ui/stations-list.png`
-2. **Station Details, OpenStreetMap & Booking Form:** `docs/screenshots/ui/station-details.png`
-3. **Login & Register Pages:** `docs/screenshots/ui/auth-pages.png`
-4. **My Bookings & Cancel Flow:** `docs/screenshots/ui/my-bookings.png`
-5. **Admin Stations & Admin Bookings:** `docs/screenshots/ui/admin-pages.png`
+1. **Stations Listing & Filters (Desktop):** `docs/screenshots/ui/stations-list.png`
+2. **Login Page (Mobile):** `docs/screenshots/ui/login-mobile.png`
+3. **My Bookings (Mobile):** `docs/screenshots/ui/my-bookings-mobile.png`
+4. **Admin Stations (Mobile):** `docs/screenshots/ui/admin-stations-mobile.png`
+5. **Admin Stations (Tablet):** `docs/screenshots/ui/admin-stations-tablet.png`
 
 ---
 
