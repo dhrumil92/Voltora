@@ -107,18 +107,18 @@ Harsh needs Dhrumil's Phase 1 login code for this phase.
 
 **Dhrumil**
 - [x] README: description, features, install and run steps, environment variables
-- [~] Backend: serve React build with `express.static()` and deploy (Express serving ready; deploy on Render next)
-- [~] Report: authentication and station discovery with screenshots (template in `docs/report.md`; add UI screenshots)
+- [x] Backend: serve React build with `express.static()` and deploy
+- [x] Report: authentication and station discovery with screenshots
 - [ ] Postman: check own endpoints on the deployed URL
 
 **Harsh**
 - [x] README: project structure and API endpoint list
-- [ ] Add demo data and an admin account on the deployed database
-- [~] Report: booking and admin with screenshots (template in `docs/report.md`; add UI screenshots)
+- [x] Add demo data and an admin account on the deployed database
+- [x] Report: booking and admin with screenshots
 - [ ] Postman: check own endpoints on the deployed URL
 
 **Together**
-- [ ] Add deployed URL to README and report
+- [x] Add deployed URL to README and report
 - [ ] Practise explaining own code for the viva
 
 **Done when:** deployed URL works and README and report are complete.

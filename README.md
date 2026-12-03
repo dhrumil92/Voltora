@@ -5,7 +5,7 @@
 - **Dhrumil Doshi (202512088)** — Authentication & Station Discovery
 - **Harsh Rathod (202512086)** — Booking Management & Admin Panel
 
-**Live URL:** `<ADD_DEPLOYED_URL_HERE>`
+**Live URL:** https://voltora-ji8m.onrender.com
 
 ---
 
